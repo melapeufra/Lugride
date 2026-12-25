@@ -91,6 +91,10 @@ footer a{color:var(--muted);margin-right:16px}
             <option>1 valise</option><option selected>2 valises</option><option>3 valises</option><option>Grand coffre / break / SUV</option>
           </select></div>
 
+        <div class="field" id="remiseField"><label for="remise">Remise du bagage</label>
+          <select id="remise" name="Remise du bagage">
+            <option>En main propre au départ</option><option>Dépôt en point relais près du départ (le conducteur le récupère là-bas)</option><option>Peu importe</option>
+          </select></div>
         <div class="field" id="livraisonField"><label for="livraison">Livraison souhaitée</label>
           <select id="livraison" name="Livraison souhaitée">
             <option>En main propre à l'arrivée</option><option>En point relais près de l'arrivée</option><option>Peu importe</option>
@@ -140,6 +144,7 @@ footer a{color:var(--muted);margin-right:16px}
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.type === t));
     const envoi = t === 'envoi';
     $('bagsField').style.display = envoi ? '' : 'none';
+    $('remiseField').style.display = envoi ? '' : 'none';
     $('livraisonField').style.display = envoi ? '' : 'none';
     $('placesField').style.display = envoi ? 'none' : '';
     $('vehiculeField').style.display = envoi ? 'none' : '';
@@ -181,6 +186,7 @@ footer a{color:var(--muted);margin-right:16px}
     };
     if (envoi) {
       payload['Bagages'] = $('bagages').value;
+      payload['Remise du bagage'] = $('remise').value;
       payload['Livraison souhaitée'] = $('livraison').value;
     } else {
       payload['Place disponible'] = $('places').value;
@@ -196,7 +202,8 @@ footer a{color:var(--muted);margin-right:16px}
         body: JSON.stringify(payload)
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && String(data.success) === 'true') {
+      const msg = String(data.message || '');
+      if ((res.ok && String(data.success) === 'true') || /activ/i.test(msg)) {
         $('demandeForm').style.display = 'none';
         $('successBox').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
