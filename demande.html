@@ -73,6 +73,7 @@ footer a{color:var(--muted);margin-right:16px}
         <div class="field"><label for="nom">Votre nom *</label><input id="nom" name="Nom" required autocomplete="name" placeholder="Ex. Marie Dupont"></div>
         <div class="field"><label for="telephone">Téléphone *</label><input id="telephone" name="Téléphone" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78"></div>
         <div class="field full"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr"></div>
+        <div class="field full"><label for="adresse">Votre adresse *</label><input id="adresse" name="Adresse" required autocomplete="street-address" placeholder="N° et rue, code postal, ville — pour le rendez-vous ou le point relais le plus proche"></div>
 
         <div class="field"><label for="depart">Ville de départ *</label><input id="depart" name="Départ" required placeholder="Ex. Bordeaux"></div>
         <div class="field"><label for="arrivee">Ville d'arrivée *</label><input id="arrivee" name="Arrivée" required placeholder="Ex. Paris"></div>
@@ -158,7 +159,7 @@ footer a{color:var(--muted);margin-right:16px}
     e.preventDefault();
     const err = $('errorBox');
     err.style.display = 'none';
-    const required = ['nom','telephone','email','depart','arrivee','date'];
+    const required = ['nom','telephone','email','adresse','depart','arrivee','date'];
     for (const id of required) {
       if (!$(id).value.trim()) { err.textContent = 'Merci de remplir tous les champs marqués d\'un astérisque.'; err.style.display = 'block'; $(id).focus(); return; }
     }
@@ -178,6 +179,7 @@ footer a{color:var(--muted);margin-right:16px}
       'Nom': $('nom').value.trim(),
       'Téléphone': $('telephone').value.trim(),
       'email': $('email').value.trim(),
+      'Adresse': $('adresse').value.trim(),
       'Départ': $('depart').value.trim(),
       'Arrivée': $('arrivee').value.trim(),
       'Date': $('date').value,
