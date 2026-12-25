@@ -67,6 +67,7 @@ footer a{color:var(--muted);margin-right:16px}
       <div class="tabs" role="tablist">
         <button type="button" class="tab active" data-type="envoi">🧳 J'envoie un bagage</button>
         <button type="button" class="tab" data-type="trajet">🚗 Je partage mon trajet</button>
+        <button type="button" class="tab" data-type="covoiturage">🧑‍🤝‍🧑 Covoiturage (Algérie)</button>
       </div>
 
       <div class="grid">
@@ -75,6 +76,10 @@ footer a{color:var(--muted);margin-right:16px}
         <div class="field full"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr"></div>
         <div class="field full"><label for="adresse">Votre adresse *</label><input id="adresse" name="Adresse" required autocomplete="street-address" placeholder="N° et rue, code postal, ville — pour le rendez-vous ou le point relais le plus proche"></div>
 
+        <div class="field"><label for="pays">Pays *</label>
+          <select id="pays" name="Pays">
+            <option>🇫🇷 France</option><option>🇩🇿 Algérie</option><option>France ↔ Algérie</option><option>Autre</option>
+          </select></div>
         <div class="field"><label for="depart">Ville de départ *</label><input id="depart" name="Départ" required placeholder="Ex. Bordeaux"></div>
         <div class="field"><label for="arrivee">Ville d'arrivée *</label><input id="arrivee" name="Arrivée" required placeholder="Ex. Paris"></div>
         <div class="field"><label for="date">Date *</label><input id="date" name="Date" type="date" required></div>
@@ -99,6 +104,10 @@ footer a{color:var(--muted);margin-right:16px}
         <div class="field" id="livraisonField"><label for="livraison">Livraison souhaitée</label>
           <select id="livraison" name="Livraison souhaitée">
             <option>En main propre à l'arrivée</option><option>En point relais près de l'arrivée</option><option>Peu importe</option>
+          </select></div>
+        <div class="field" id="passagersField" style="display:none"><label for="passagers">Passagers / places</label>
+          <select id="passagers" name="Passagers / places">
+            <option>Je cherche une place (1 passager)</option><option>Je cherche des places (2 passagers ou plus)</option><option>Je propose 1 place</option><option>Je propose 2 places</option><option>Je propose 3 places ou plus</option>
           </select></div>
         <div class="field" id="vehiculeField" style="display:none"><label for="vehicule">Votre véhicule</label><input id="vehicule" name="Véhicule" placeholder="Ex. Peugeot 308 break"></div>
 
@@ -132,7 +141,8 @@ footer a{color:var(--muted);margin-right:16px}
 
 <script>
   const params = new URLSearchParams(location.search);
-  let type = params.get('type') === 'trajet' ? 'trajet' : 'envoi';
+  let type = ['trajet','covoiturage'].includes(params.get('type')) ? params.get('type') : 'envoi';
+  if (params.get('pays')) $('pays').value = params.get('pays');
 
   const $ = id => document.getElementById(id);
   $('date').min = new Date().toISOString().split('T')[0];
@@ -143,14 +153,16 @@ footer a{color:var(--muted);margin-right:16px}
   function setType(t) {
     type = t;
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.type === t));
-    const envoi = t === 'envoi';
+    const envoi = t === 'envoi', covoit = t === 'covoiturage';
     $('bagsField').style.display = envoi ? '' : 'none';
     $('remiseField').style.display = envoi ? '' : 'none';
     $('livraisonField').style.display = envoi ? '' : 'none';
-    $('placesField').style.display = envoi ? 'none' : '';
+    $('placesField').style.display = t === 'trajet' ? '' : 'none';
+    $('passagersField').style.display = covoit ? '' : 'none';
     $('vehiculeField').style.display = envoi ? 'none' : '';
-    $('title').textContent = envoi ? 'Envoyez votre bagage' : 'Partagez votre trajet';
-    $('submitBtn').textContent = envoi ? 'Envoyer ma demande' : 'Proposer mon trajet';
+    if (covoit) $('pays').value = '🇩🇿 Algérie';
+    $('title').textContent = envoi ? 'Envoyez votre bagage' : covoit ? 'Covoiturage en Algérie' : 'Partagez votre trajet';
+    $('submitBtn').textContent = envoi ? 'Envoyer ma demande' : covoit ? 'Envoyer ma demande de covoiturage' : 'Proposer mon trajet';
   }
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => setType(b.dataset.type));
   setType(type);
@@ -170,12 +182,13 @@ footer a{color:var(--muted);margin-right:16px}
       err.textContent = 'Merci de cocher la case d\'acceptation pour envoyer votre demande.'; err.style.display = 'block'; return;
     }
 
-    const envoi = type === 'envoi';
+    const envoi = type === 'envoi', covoit = type === 'covoiturage';
     const payload = {
-      _subject: (envoi ? '🧳 Demande d\'envoi' : '🚗 Proposition de trajet') + ' — ' + $('depart').value.trim() + ' → ' + $('arrivee').value.trim() + ' (' + $('date').value + ')',
+      _subject: (envoi ? '🧳 Demande d\'envoi' : covoit ? '🧑‍🤝‍🧑 Covoiturage Algérie' : '🚗 Proposition de trajet') + ' — ' + $('depart').value.trim() + ' → ' + $('arrivee').value.trim() + ' (' + $('date').value + ')',
       _template: 'table',
       _captcha: 'false',
-      'Type de demande': envoi ? 'Envoi de bagage' : 'Proposition de trajet (conducteur)',
+      'Type de demande': envoi ? 'Envoi de bagage' : covoit ? 'Covoiturage (Algérie)' : 'Proposition de trajet (conducteur)',
+      'Pays': $('pays').value,
       'Nom': $('nom').value.trim(),
       'Téléphone': $('telephone').value.trim(),
       'email': $('email').value.trim(),
@@ -190,6 +203,9 @@ footer a{color:var(--muted);margin-right:16px}
       payload['Bagages'] = $('bagages').value;
       payload['Remise du bagage'] = $('remise').value;
       payload['Livraison souhaitée'] = $('livraison').value;
+    } else if (covoit) {
+      payload['Passagers / places'] = $('passagers').value;
+      payload['Véhicule'] = $('vehicule').value.trim() || '—';
     } else {
       payload['Place disponible'] = $('places').value;
       payload['Véhicule'] = $('vehicule').value.trim() || '—';
