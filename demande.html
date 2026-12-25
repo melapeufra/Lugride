@@ -111,12 +111,14 @@ footer a{color:var(--muted);margin-right:16px}
           </select></div>
         <div class="field" id="vehiculeField" style="display:none"><label for="vehicule">Votre véhicule</label><input id="vehicule" name="Véhicule" placeholder="Ex. Peugeot 308 break"></div>
 
+        <div class="field full" id="contenuField"><label for="contenu">Contenu du bagage — déclaration obligatoire *</label>
+          <input id="contenu" name="Contenu déclaré" placeholder="Ex. vêtements, livres, chaussures — aucun objet interdit, fragile ou de valeur non déclaré"></div>
         <div class="field full"><label for="message">Précisions</label>
           <textarea id="message" name="Message" placeholder="Contenu du bagage, horaires, point de rendez-vous souhaité…"></textarea></div>
       </div>
 
       <label class="consent"><input type="checkbox" id="consent" required>
-        <span>J'accepte que LugRide utilise ces informations pour traiter ma demande et me recontacter, conformément à la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a> et aux <a href="cgu.html" target="_blank" rel="noopener">conditions générales</a>. Je confirme que mon bagage ne contient aucun <a href="objets-interdits.html" target="_blank" rel="noopener">objet interdit</a>. *</span>
+        <span>J'accepte que LugRide utilise ces informations pour traiter ma demande et me recontacter, conformément à la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a> et aux <a href="cgu.html" target="_blank" rel="noopener">conditions générales</a>. J'accepte que le conducteur puisse vérifier visuellement le contenu de mon bagage à la remise et refuser tout bagage non conforme à ma déclaration. Je confirme que mon bagage ne contient aucun <a href="objets-interdits.html" target="_blank" rel="noopener">objet interdit</a>. *</span>
       </label>
 
       <!-- anti-spam honeypot -->
@@ -155,6 +157,7 @@ footer a{color:var(--muted);margin-right:16px}
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.type === t));
     const envoi = t === 'envoi', covoit = t === 'covoiturage';
     $('bagsField').style.display = envoi ? '' : 'none';
+    $('contenuField').style.display = envoi ? '' : 'none';
     $('remiseField').style.display = envoi ? '' : 'none';
     $('livraisonField').style.display = envoi ? '' : 'none';
     $('placesField').style.display = t === 'trajet' ? '' : 'none';
@@ -201,6 +204,7 @@ footer a{color:var(--muted);margin-right:16px}
     };
     if (envoi) {
       payload['Bagages'] = $('bagages').value;
+      payload['Contenu déclaré'] = $('contenu').value.trim() || '—';
       payload['Remise du bagage'] = $('remise').value;
       payload['Livraison souhaitée'] = $('livraison').value;
     } else if (covoit) {
