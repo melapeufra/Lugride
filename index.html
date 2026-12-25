@@ -163,7 +163,7 @@ footer a:hover{color:#fff}
       <a href="#faq">FAQ</a>
       <a href="demo.html">Démo</a>
     </nav>
-    <a href="#recherche" class="btn btn-primary">Envoyer un bagage</a>
+    <a href="demande.html?type=envoi" class="btn btn-primary">Envoyer un bagage</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
   </div>
 </header>
@@ -240,7 +240,7 @@ footer a:hover{color:#fff}
             <li>Récupération et livraison selon vos préférences</li>
             <li>Suivi de chaque étape du trajet</li>
           </ul>
-          <a href="#recherche" class="btn btn-primary" data-mode="send">Envoyer un bagage</a>
+          <a href="demande.html?type=envoi" class="btn btn-primary">Envoyer un bagage</a>
         </div>
         <div class="card dark">
           <h3>Je partage mon trajet</h3>
@@ -250,7 +250,7 @@ footer a:hover{color:#fff}
             <li>Vous acceptez seulement les bagages qui vous conviennent</li>
             <li>Versement après livraison confirmée par code PIN</li>
           </ul>
-          <a href="#recherche" class="btn btn-green" data-mode="travel">Proposer un trajet</a>
+          <a href="demande.html?type=trajet" class="btn btn-green">Proposer un trajet</a>
         </div>
       </div>
     </div>
@@ -289,7 +289,7 @@ footer a:hover{color:#fff}
     <div class="wrap">
       <div class="cta">
         <div><h2>Vous prenez la route bientôt ?</h2><p>Transportez des bagages sur votre trajet et partagez vos frais.</p></div>
-        <a href="#recherche" class="btn" data-mode="travel">Proposer un trajet →</a>
+        <a href="demande.html?type=trajet" class="btn">Proposer un trajet →</a>
       </div>
     </div>
   </section>
@@ -331,19 +331,16 @@ footer a:hover{color:#fff}
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => setMode(t.dataset.tab));
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
-  // Envoi de la demande (par email tant que la plateforme n'est pas branchée)
+  // Envoi vers le formulaire de demande (demande.html), pré-rempli
   const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3500); };
   document.getElementById('recherche').addEventListener('submit', e => {
     e.preventDefault();
     const from = document.getElementById('from').value.trim();
     const to = document.getElementById('to').value.trim();
     const date = document.getElementById('date').value;
-    const bags = document.getElementById('bags').value;
     if (!from || !to || !date) { toast('Merci de remplir départ, destination et date.'); return; }
-    const type = mode === 'send' ? "Demande d'envoi de bagage" : 'Proposition de trajet';
-    const body = `${type}\nDépart : ${from}\nDestination : ${to}\nDate : ${date}\n${mode === 'send' ? 'Bagages' : 'Places disponibles'} : ${bags}\n\nMon nom :\nMon téléphone :`;
-    window.location.href = `mailto:contact@lugride.com?subject=${encodeURIComponent(type + ' — ' + from + ' → ' + to)}&body=${encodeURIComponent(body)}`;
-    toast('Votre messagerie s\'ouvre pour envoyer la demande.');
+    const q = new URLSearchParams({ type: mode === 'send' ? 'envoi' : 'trajet', depart: from, arrivee: to, date });
+    window.location.href = 'demande.html?' + q.toString();
   });
 </script>
 </body>

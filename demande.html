@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envoyer une demande — LugRide</title>
+<meta name="description" content="Envoyez votre demande LugRide : envoi de bagage ou proposition de trajet en cotransportage, en partage de frais.">
+<meta name="theme-color" content="#001a64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#001a64;--navy-2:#0b2a85;--green:#45c137;--green-dark:#2e8f24;--mint:#eefbea;--ink:#0f172a;--muted:#5b6475;--line:#e6e8ee;--paper:#f7f8fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+.wrap{width:min(760px,calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:Manrope,sans-serif;font-weight:800;font-size:28px;letter-spacing:-.04em;text-decoration:none}
+.logo .lug{color:var(--green)}.logo .ride{color:var(--navy)}
+header a.back{color:var(--muted);font-weight:600;text-decoration:none}
+main{padding:48px 0 80px}
+h1{font-family:Manrope,sans-serif;color:var(--navy);font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;margin:0 0 10px;line-height:1.1}
+.lead{color:var(--muted);font-size:17px;margin:0 0 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 24px 48px rgba(0,26,100,.06)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px;font:inherit;font-weight:700;cursor:pointer;color:var(--muted)}
+.tab.active{border-color:var(--green);background:var(--mint);color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;color:var(--navy)}
+input,select,textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+textarea{resize:vertical;min-height:90px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:20px 0}
+.consent input{width:auto;margin-top:4px}
+.consent a{color:var(--green-dark);font-weight:600}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-weight:800;font-size:17px;background:var(--green);color:#fff;cursor:pointer}
+.btn:hover{background:var(--green-dark)}
+.btn:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.success{display:none;text-align:center;padding:30px 10px}
+.success .big{font-size:52px}
+.success h2{font-family:Manrope,sans-serif;color:var(--navy);margin:10px 0}
+.error{display:none;background:#fff1f1;border:1px solid #f3c2c2;color:#8a1f1f;border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:15px}
+.error a{color:#8a1f1f;font-weight:700}
+footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var(--muted);font-size:14px}
+footer a{color:var(--muted);margin-right:16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.tabs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><span class="lug">Lug</span><span class="ride">Ride</span></a>
+  <a class="back" href="index.html">← Retour à l'accueil</a>
+</div></header>
+
+<main class="wrap">
+  <h1 id="title">Envoyez votre demande</h1>
+  <p class="lead">LugRide se lance en France, en partage de frais. Laissez votre demande : nous vous recontactons dès qu'un conducteur (ou un bagage) correspond à votre trajet. Aucun paiement n'est demandé à cette étape.</p>
+
+  <div class="card">
+    <div class="error" id="errorBox"></div>
+
+    <form id="demandeForm" novalidate>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-type="envoi">🧳 J'envoie un bagage</button>
+        <button type="button" class="tab" data-type="trajet">🚗 Je partage mon trajet</button>
+      </div>
+
+      <div class="grid">
+        <div class="field"><label for="nom">Votre nom *</label><input id="nom" name="Nom" required autocomplete="name" placeholder="Ex. Marie Dupont"></div>
+        <div class="field"><label for="telephone">Téléphone *</label><input id="telephone" name="Téléphone" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78"></div>
+        <div class="field full"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr"></div>
+
+        <div class="field"><label for="depart">Ville de départ *</label><input id="depart" name="Départ" required placeholder="Ex. Bordeaux"></div>
+        <div class="field"><label for="arrivee">Ville d'arrivée *</label><input id="arrivee" name="Arrivée" required placeholder="Ex. Paris"></div>
+        <div class="field"><label for="date">Date *</label><input id="date" name="Date" type="date" required></div>
+        <div class="field"><label for="flexibilite">Flexibilité</label>
+          <select id="flexibilite" name="Flexibilité">
+            <option>Date précise</option><option>± 1 jour</option><option>± quelques jours</option><option>Flexible</option>
+          </select></div>
+
+        <div class="field" id="bagsField"><label for="bagages">Bagages</label>
+          <select id="bagages" name="Bagages">
+            <option>1 petit bagage</option><option selected>1 valise moyenne</option><option>1 grande valise</option><option>2 valises</option><option>3 valises ou plus</option><option>Autre (préciser ci-dessous)</option>
+          </select></div>
+        <div class="field" id="placesField" style="display:none"><label for="places">Place disponible dans le coffre</label>
+          <select id="places" name="Place disponible">
+            <option>1 valise</option><option selected>2 valises</option><option>3 valises</option><option>Grand coffre / break / SUV</option>
+          </select></div>
+
+        <div class="field" id="livraisonField"><label for="livraison">Livraison souhaitée</label>
+          <select id="livraison" name="Livraison souhaitée">
+            <option>En main propre à l'arrivée</option><option>En point relais près de l'arrivée</option><option>Peu importe</option>
+          </select></div>
+        <div class="field" id="vehiculeField" style="display:none"><label for="vehicule">Votre véhicule</label><input id="vehicule" name="Véhicule" placeholder="Ex. Peugeot 308 break"></div>
+
+        <div class="field full"><label for="message">Précisions</label>
+          <textarea id="message" name="Message" placeholder="Contenu du bagage, horaires, point de rendez-vous souhaité…"></textarea></div>
+      </div>
+
+      <label class="consent"><input type="checkbox" id="consent" required>
+        <span>J'accepte que LugRide utilise ces informations pour traiter ma demande et me recontacter, conformément à la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a> et aux <a href="cgu.html" target="_blank" rel="noopener">conditions générales</a>. Je confirme que mon bagage ne contient aucun <a href="objets-interdits.html" target="_blank" rel="noopener">objet interdit</a>. *</span>
+      </label>
+
+      <!-- anti-spam honeypot -->
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <button class="btn" type="submit" id="submitBtn">Envoyer ma demande</button>
+      <p class="note">Réponse sous 48 h ouvrées en général. Vos coordonnées ne sont jamais partagées sans votre accord.</p>
+    </form>
+
+    <div class="success" id="successBox">
+      <div class="big">✅</div>
+      <h2>Demande envoyée !</h2>
+      <p>Merci ! Nous avons bien reçu votre demande et nous vous recontactons dès qu'une correspondance est trouvée pour votre trajet.</p>
+      <p><a href="demo.html" style="color:var(--green-dark);font-weight:700">En attendant, essayez la démo LugRide →</a></p>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">Conditions générales</a><a href="confidentialite.html">Confidentialité</a><a href="objets-interdits.html">Objets interdits</a><span>© LugRide</span>
+</div></footer>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  let type = params.get('type') === 'trajet' ? 'trajet' : 'envoi';
+
+  const $ = id => document.getElementById(id);
+  $('date').min = new Date().toISOString().split('T')[0];
+  if (params.get('depart')) $('depart').value = params.get('depart');
+  if (params.get('arrivee')) $('arrivee').value = params.get('arrivee');
+  if (params.get('date')) $('date').value = params.get('date');
+
+  function setType(t) {
+    type = t;
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.type === t));
+    const envoi = t === 'envoi';
+    $('bagsField').style.display = envoi ? '' : 'none';
+    $('livraisonField').style.display = envoi ? '' : 'none';
+    $('placesField').style.display = envoi ? 'none' : '';
+    $('vehiculeField').style.display = envoi ? 'none' : '';
+    $('title').textContent = envoi ? 'Envoyez votre bagage' : 'Partagez votre trajet';
+    $('submitBtn').textContent = envoi ? 'Envoyer ma demande' : 'Proposer mon trajet';
+  }
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => setType(b.dataset.type));
+  setType(type);
+
+  $('demandeForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('errorBox');
+    err.style.display = 'none';
+    const required = ['nom','telephone','email','depart','arrivee','date'];
+    for (const id of required) {
+      if (!$(id).value.trim()) { err.textContent = 'Merci de remplir tous les champs marqués d\'un astérisque.'; err.style.display = 'block'; $(id).focus(); return; }
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())) {
+      err.textContent = 'Merci de vérifier votre adresse e-mail.'; err.style.display = 'block'; $('email').focus(); return;
+    }
+    if (!$('consent').checked) {
+      err.textContent = 'Merci de cocher la case d\'acceptation pour envoyer votre demande.'; err.style.display = 'block'; return;
+    }
+
+    const envoi = type === 'envoi';
+    const payload = {
+      _subject: (envoi ? '🧳 Demande d\'envoi' : '🚗 Proposition de trajet') + ' — ' + $('depart').value.trim() + ' → ' + $('arrivee').value.trim() + ' (' + $('date').value + ')',
+      _template: 'table',
+      _captcha: 'false',
+      'Type de demande': envoi ? 'Envoi de bagage' : 'Proposition de trajet (conducteur)',
+      'Nom': $('nom').value.trim(),
+      'Téléphone': $('telephone').value.trim(),
+      'email': $('email').value.trim(),
+      'Départ': $('depart').value.trim(),
+      'Arrivée': $('arrivee').value.trim(),
+      'Date': $('date').value,
+      'Flexibilité': $('flexibilite').value,
+      'Message': $('message').value.trim() || '—'
+    };
+    if (envoi) {
+      payload['Bagages'] = $('bagages').value;
+      payload['Livraison souhaitée'] = $('livraison').value;
+    } else {
+      payload['Place disponible'] = $('places').value;
+      payload['Véhicule'] = $('vehicule').value.trim() || '—';
+    }
+
+    const btn = $('submitBtn');
+    btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/contact@lugride.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && String(data.success) === 'true') {
+        $('demandeForm').style.display = 'none';
+        $('successBox').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        throw new Error(data.message || 'Envoi refusé');
+      }
+    } catch (ex) {
+      err.innerHTML = 'L\'envoi n\'a pas fonctionné. Vous pouvez réessayer, ou nous écrire directement à <a href="mailto:contact@lugride.com">contact@lugride.com</a>.';
+      err.style.display = 'block';
+      btn.disabled = false;
+      setType(type);
+    }
+  });
+</script>
+</body>
+</html>
