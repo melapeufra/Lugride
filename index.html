@@ -303,7 +303,7 @@ footer a:hover{color:#fff}
         <p style="margin-top:14px;max-width:320px;font-size:14px">Your luggage has a ride. La plateforme qui relie bagages et voyageurs sur les mêmes trajets.</p>
       </div>
       <div><h4>Navigation</h4><a href="#recherche">Trouver un trajet</a><a href="#comment">Comment ça marche</a><a href="#voyageurs">Publier un trajet</a><a href="#faq">FAQ</a></div>
-      <div><h4>Contact &amp; légal</h4><a href="mailto:contact@lugride.fr">contact@lugride.fr</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">Conditions générales</a><a href="confidentialite.html">Politique de confidentialité</a><a href="objets-interdits.html">Objets interdits</a></div>
+      <div><h4>Contact &amp; légal</h4><a href="mailto:contact@lugride.com">contact@lugride.com</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">Conditions générales</a><a href="confidentialite.html">Politique de confidentialité</a><a href="objets-interdits.html">Objets interdits</a></div>
     </div>
     <div class="copy"><span>© <span id="year"></span> LugRide. Tous droits réservés.</span><span>Your luggage has a ride.</span></div>
   </div>
@@ -342,7 +342,7 @@ footer a:hover{color:#fff}
     if (!from || !to || !date) { toast('Merci de remplir départ, destination et date.'); return; }
     const type = mode === 'send' ? "Demande d'envoi de bagage" : 'Proposition de trajet';
     const body = `${type}\nDépart : ${from}\nDestination : ${to}\nDate : ${date}\n${mode === 'send' ? 'Bagages' : 'Places disponibles'} : ${bags}\n\nMon nom :\nMon téléphone :`;
-    window.location.href = `mailto:contact@lugride.fr?subject=${encodeURIComponent(type + ' — ' + from + ' → ' + to)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:contact@lugride.com?subject=${encodeURIComponent(type + ' — ' + from + ' → ' + to)}&body=${encodeURIComponent(body)}`;
     toast('Votre messagerie s\'ouvre pour envoyer la demande.');
   });
 </script>
