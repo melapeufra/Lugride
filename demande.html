@@ -76,7 +76,7 @@ footer a{color:var(--muted);margin-right:16px}
         <div class="field"><label for="nom">Votre nom *</label><input id="nom" name="Nom" required autocomplete="name" placeholder="Ex. Marie Dupont"></div>
         <div class="field"><label for="telephone">Téléphone *</label><input id="telephone" name="Téléphone" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78"></div>
         <div class="field full"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr"></div>
-        <div class="field full"><label for="adresse">Votre adresse *</label><input id="adresse" name="Adresse" required autocomplete="street-address" placeholder="N° et rue, code postal, ville — pour le rendez-vous ou le point relais le plus proche"></div>
+        <div class="field full"><label for="adresse">Votre adresse *</label><input id="adresse" name="Adresse" required autocomplete="street-address" placeholder="N° et rue, code postal, ville - pour le rendez-vous ou le point relais le plus proche"></div>
 
         <div class="field"><label for="depart">Ville de départ *</label><input id="depart" name="Départ" required placeholder="Ex. Bordeaux"></div>
         <div class="field"><label for="arrivee">Ville d'arrivée *</label><input id="arrivee" name="Arrivée" required placeholder="Ex. Paris"></div>
@@ -105,8 +105,8 @@ footer a{color:var(--muted);margin-right:16px}
           </select></div>
         <div class="field" id="vehiculeField" style="display:none"><label for="vehicule">Votre véhicule</label><input id="vehicule" name="Véhicule" placeholder="Ex. Peugeot 308 break"></div>
 
-        <div class="field full" id="contenuField"><label for="contenu">Contenu du bagage — déclaration obligatoire *</label>
-          <input id="contenu" name="Contenu déclaré" placeholder="Ex. vêtements, livres, chaussures — aucun objet interdit, fragile ou de valeur non déclaré"></div>
+        <div class="field full" id="contenuField"><label for="contenu">Contenu du bagage - déclaration obligatoire *</label>
+          <input id="contenu" name="Contenu déclaré" placeholder="Ex. vêtements, livres, chaussures - aucun objet interdit, fragile ou de valeur non déclaré"></div>
         <div class="field full"><label for="message">Précisions</label>
           <textarea id="message" name="Message" placeholder="Contenu du bagage, horaires, point de rendez-vous souhaité…"></textarea></div>
       </div>
@@ -178,7 +178,7 @@ footer a{color:var(--muted);margin-right:16px}
 
     const envoi = type === 'envoi';
     const payload = {
-      _subject: (envoi ? '🧳 Demande d\'envoi' : '🚗 Proposition de trajet') + ' — ' + $('depart').value.trim() + ' → ' + $('arrivee').value.trim() + ' (' + $('date').value + ')',
+      _subject: (envoi ? '🧳 Demande d\'envoi' : '🚗 Proposition de trajet') + ' - ' + $('depart').value.trim() + ' → ' + $('arrivee').value.trim() + ' (' + $('date').value + ')',
       _template: 'table',
       _captcha: 'false',
       'Type de demande': envoi ? 'Envoi de bagage' : 'Proposition de trajet (conducteur)',
@@ -190,16 +190,16 @@ footer a{color:var(--muted);margin-right:16px}
       'Arrivée': $('arrivee').value.trim(),
       'Date': $('date').value,
       'Flexibilité': $('flexibilite').value,
-      'Message': $('message').value.trim() || '—'
+      'Message': $('message').value.trim() || '-'
     };
     if (envoi) {
       payload['Bagages'] = $('bagages').value;
-      payload['Contenu déclaré'] = $('contenu').value.trim() || '—';
+      payload['Contenu déclaré'] = $('contenu').value.trim() || '-';
       payload['Remise du bagage'] = $('remise').value;
       payload['Livraison souhaitée'] = $('livraison').value;
     } else {
       payload['Place disponible'] = $('places').value;
-      payload['Véhicule'] = $('vehicule').value.trim() || '—';
+      payload['Véhicule'] = $('vehicule').value.trim() || '-';
     }
 
     const btn = $('submitBtn');
